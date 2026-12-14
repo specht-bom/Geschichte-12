@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G12 2.3 · Sozialstaatliche Maßnahmen im Kaiserreich</title>
+<style>
+:root{--petrol:#2F6F7E;--dark:#245762;--kupfer:#B5835A;--bg:#F3EFE8;--ok:#2e7d4f;--bad:#b3402f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#2b2b2b;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.15rem;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{background:var(--petrol);color:#eef6f8;padding:24px 0 30px}
+.kicker{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.85}
+h1{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.7rem,5vw,2.6rem);margin:.25em 0}
+.prog{position:sticky;top:0;background:#ebe5da;border-bottom:1px solid #ddd5c5;padding:10px 0;z-index:5}
+.bar{height:10px;background:#d8d0c0;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--kupfer);transition:width .3s}
+.card{background:#fff;border-top:5px solid var(--kupfer);padding:22px;margin-top:20px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.q{font-family:Georgia,serif;font-size:1.35rem;color:var(--dark);margin:0 0 16px}
+.opts{display:grid;gap:12px}
+@media(min-width:700px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{min-height:64px;text-align:left;padding:14px 18px;font:inherit;background:#fff;border:2px solid #bdb5a5;cursor:pointer}
+.opt:hover{background:#faf6ee}
+.opt.right{background:#e3f2e9;border-color:var(--ok)}
+.opt.wrong{background:#f8e4e0;border-color:var(--bad)}
+.row{display:grid;grid-template-columns:1fr;gap:10px;align-items:center;margin-bottom:12px}
+@media(min-width:700px){.row{grid-template-columns:1fr 1fr}}
+select{min-height:56px;font:inherit;padding:0 10px;border:2px solid #bdb5a5;background:#fff;width:100%}
+select.right{background:#e3f2e9;border-color:var(--ok)}select.wrong{background:#f8e4e0;border-color:var(--bad)}
+.fb{display:none;margin-top:14px;padding:12px 14px;background:#faf6ee;border-left:5px solid var(--petrol)}
+.btn{min-height:56px;padding:0 28px;font:600 1.1rem system-ui,sans-serif;background:var(--petrol);color:#fff;border:0;cursor:pointer;margin-top:16px}
+.btn:hover{background:var(--dark)}
+.hide{display:none}
+.center{text-align:center}
+.score{font-family:Georgia,serif;font-size:2rem;color:var(--petrol)}
+footer{background:#e6dfd2;padding:18px 0;font-size:.85rem;margin-top:36px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="kicker">Gymnasium Bayern · Geschichte · G12 2.3</div><h1>Stabilisieren sozialstaatliche Maßnahmen das Kaiserreich?</h1><div>Quiz · ca. 10 Minuten</div></div></header>
+<div class="prog"><div class="wrap"><div class="bar"><i id="pb"></i></div><small id="pt"></small></div></div>
+<main class="wrap">
+ <div class="card" id="box"></div>
+ <div class="card center hide" id="end"><div class="score" id="sc"></div><p id="tip"></p><button class="btn" id="again">Quiz neu starten</button></div>
+</main>
+<footer><div class="wrap">Philipp Specht, Christian-von-Bomhard Schule · Keine Cookies, kein Tracking, es werden keine Eingaben gespeichert. Diese Seite ist eine Wiederholung und ersetzt den Unterricht nicht.</div></footer>
+<script>
+(function(){
+var Q=[
+{t:"mc",q:"Welche drei Versicherungen führte Bismarck ein?",o:["Kranken-, Unfall- sowie Invaliditäts- und Altersversicherung","Arbeitslosen-, Pflege- und Rentenversicherung","Kranken-, Wohnungs- und Schulversicherung"],a:0,x:"Die Einführung erfolgte schrittweise: 1883, 1884 und 1889."},
+{t:"match",q:"Ordne den Jahren die Versicherungen zu.",items:[["1883","Krankenversicherung"],["1884","Unfallversicherung"],["1889","Invaliditäts- und Altersversicherung"]],x:"1883 Kranken-, 1884 Unfall-, 1889 Invaliditäts- und Altersversicherung."},
+{t:"mc",q:"Was meint die Politik von „Zuckerbrot und Peitsche“?",o:["Sozialversicherung und gleichzeitige Einschränkung der Sozialdemokratie","Höhere Löhne und kürzere Arbeitszeiten für alle","Verbot aller Parteien außer der SPD"],a:0,x:"Die Sozialgesetze sollten Arbeiter an den Staat binden, das Sozialistengesetz schränkte die Sozialdemokratie zugleich ein."},
+{t:"mc",q:"„Die Sozialversicherungen gaben Arbeiterinnen und Arbeitern einen Rechtsanspruch auf bestimmte Leistungen.“ Richtig oder falsch?",o:["Richtig","Falsch"],a:0,x:"Die Absicherung wurde verbindlicher und rechtlich geregelt."},
+{t:"mc",q:"Welches Problem blieb trotz der Sozialgesetzgebung bestehen?",o:["Soziale Konflikte und die Ausgrenzung von SPD-Anhängern","Alle Arbeiter waren sofort umfassend abgesichert","Es gab keine Arbeiterbewegung mehr"],a:0,x:"Die Leistungen waren anfangs begrenzt, soziale Konflikte und politische Ausgrenzung blieben bestehen."},
+{t:"mc",q:"Was war ein Ziel der Sozialgesetzgebung aus Sicht der Regierung?",o:["Arbeiter für den Staat gewinnen und die Zustimmung zur Sozialdemokratie verringern","Die Monarchie abschaffen","Die Gewerkschaften zur Regierung machen"],a:0,x:"Die Regierung wollte die Arbeiter stärker an den Staat binden."},
+{t:"mc",q:"Welche Aussage zeigt am besten, wie die Sozialgesetzgebung das Kaiserreich stabilisieren sollte?",o:["Sie sollte Arbeiter sozial absichern und stärker an den Staat binden.","Sie sollte den Arbeitern die politische Macht übertragen.","Sie sollte die Sozialdemokratie zur Regierungspartei machen."],a:0,x:"Ziel war es, Arbeiter für den Staat zu gewinnen und SAP-Wähler umzustimmen."},
+{t:"mc",q:"Welche Bewertung der Sozialgesetzgebung trifft am ehesten zu?",o:["Sie stabilisierte das Kaiserreich vollständig, weil danach alle sozialen Konflikte endeten.","Sie trug zur Stabilisierung bei, weil sie soziale Sicherheit schuf; ihre Wirkung blieb aber begrenzt, weil soziale Konflikte und die Ausgrenzung von SPD-Anhängern fortbestanden.","Sie hatte keine stabilisierende Wirkung, weil es überhaupt keine Verbesserungen gab."],a:1,x:"Die Sozialgesetzgebung brachte einen Rechtsanspruch auf Leistungen, löste aber nicht alle Konflikte."}
+];
+var i,pts,box=document.getElementById("box");
+function bar(){document.getElementById("pb").style.width=(i/Q.length*100)+"%";document.getElementById("pt").textContent=i<Q.length?"Frage "+(i+1)+" von "+Q.length:"Geschafft"}
+function next(fb,pt){
+ var n=document.createElement("button");n.className="btn";n.textContent=i<Q.length-1?"Weiter ➜":"Zum Ergebnis ➜";
+ n.onclick=function(){i++;show()};box.appendChild(n)}
+function show(){
+ if(i>=Q.length){fin();return}
+ bar();var d=Q[i];box.innerHTML="";
+ var h=document.createElement("p");h.className="q";h.textContent=d.q;box.appendChild(h);
+ var fb=document.createElement("div");fb.className="fb";
+ if(d.t==="mc"){
+  var w=document.createElement("div");w.className="opts"+(d.o.length==2?" two":"");var lock=false,bs=[];
+  d.o.forEach(function(t,k){var b=document.createElement("button");b.className="opt";b.textContent=t;
+   b.onclick=function(){if(lock)return;lock=true;bs[d.a].classList.add("right");
+    var ok=k===d.a;if(ok)pts++;else b.classList.add("wrong");
+    fb.textContent=(ok?"Richtig. ":"Nicht ganz. ")+d.x;fb.style.display="block";next()};
+   bs.push(b);w.appendChild(b)});
+  box.appendChild(w);box.appendChild(fb);
+ }else{
+  var labels=d.items.map(function(p){return p[1]}).sort(),sels=[];
+  d.items.forEach(function(p){var r=document.createElement("div");r.className="row";
+   var s=document.createElement("select");s.innerHTML='<option value="">– wählen –</option>'+labels.map(function(l){return'<option>'+l+'</option>'}).join("");
+   var l=document.createElement("b");l.textContent=p[0];r.appendChild(l);r.appendChild(s);box.appendChild(r);sels.push(s)});
+  var c=document.createElement("button");c.className="btn";c.textContent="Prüfen";
+  c.onclick=function(){var r=0;sels.forEach(function(s,k){s.className="";if(s.value===d.items[k][1]){s.className="right";r++}else s.className="wrong"});
+   if(r===d.items.length){pts++;c.remove();fb.textContent="Richtig. "+d.x;fb.style.display="block";next()}
+   else{fb.textContent="Noch nicht ganz. Korrigiere die roten Felder und prüfe erneut.";fb.style.display="block"}};
+  box.appendChild(c);box.appendChild(fb);
+ }
+}
+function fin(){bar();box.classList.add("hide");var e=document.getElementById("end");e.classList.remove("hide");
+ document.getElementById("sc").textContent=pts+" von "+Q.length+" richtig";
+ var p=pts/Q.length;document.getElementById("tip").textContent=p>=.8?"Sehr gut. Du kannst die Urteilsfrage angehen.":p>=.5?"Solide. Schau dir die Zusammenfassung zu den falschen Antworten noch einmal an.":"Lies die Folien noch einmal und versuche das Quiz erneut."}
+function start(){i=0;pts=0;box.classList.remove("hide");document.getElementById("end").classList.add("hide");show()}
+document.getElementById("again").onclick=start;start();
+})();
+</script>
+</body>
+</html>
